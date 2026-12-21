@@ -228,8 +228,11 @@ function deleteRow() {
 
         let i = 0;
         while (i < rows.length) {
-            // Check whether the line checkbox is checked
-            if (rows[i].lastChild.firstChild.checked) {
+            // Check whether the line checkbox is checked.
+            // NB: the checkbox is in the 5th cell (childNodes[4]) and NOT in the
+            // last cell anymore, because the "Edit" column was added after "Select"
+            // (the TP slide uses lastChild, which is only valid while Select is last).
+            if (rows[i].childNodes[4].firstChild.checked) {
                 // Substract the points of the deleted line
                 total_points = total_points - parseInt(rows[i].childNodes[3].innerText);
 
